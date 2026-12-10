@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Pelaporan Kelas Al-Quran DHQc-MIS & GAQMIS",
+  "short_name": "Laporan Guru",
+  "description": "Laporan bulanan kelas Guru Al-Quran Awam DHQc-MIS dan GAQMIS",
+  "lang": "ms",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F2EA",
+  "theme_color": "#0B3D2E",
+  "icons": [
+    { "src": "ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
