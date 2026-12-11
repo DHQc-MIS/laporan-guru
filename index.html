@@ -451,6 +451,8 @@ table.jadual-kelas{width:100%;border-collapse:collapse;font-size:14px;margin:4px
 .medan small.bantu{display:block;color:var(--teks-3);font-size:12px;margin-top:4px;min-height:0}
 .medan select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2356625C' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:32px}
 .profil-borang .btn-penuh{margin-top:6px}
+.bar-kanan{display:flex;align-items:center;gap:4px}
+@media (max-width:520px){.teks-lebar{display:none}}
 .peranan-cip{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;background:rgba(233,207,132,.16);color:var(--emas-2);padding:3px 9px;border-radius:99px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
 .cari-profil{margin:0;flex:1;min-width:220px}
 .senarai-profil{display:flex;flex-direction:column;gap:8px}
@@ -500,6 +502,7 @@ table.jadual-kelas{width:100%;border-collapse:collapse;font-size:14px;margin:4px
 @media (max-width:600px){.cg-paksi span.ganjil{display:none}}
 .kotak-mesej .km-kepala{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .kotak-mesej h3 svg{color:var(--hijau)}
+.km-senarai:empty{display:none}
 .km-senarai{max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:14px 0;padding:4px 2px}
 .km-kosong{color:var(--teks-3);font-size:13.5px;padding:18px 4px;text-align:center}
 .km-mesej{max-width:82%;align-self:flex-start}
@@ -669,7 +672,7 @@ const I = {
 // PEMALAR & KEADAAN
 // =====================================================================
 // Mesti SAMA dengan VERSI_APP dalam Code.gs
-const VERSI_APP = '2026.12.11-grand';
+const VERSI_APP = '2026.12.11-katalaluan';
 const BLN = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
 const NAMA_BULAN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
 const ST = {
@@ -1614,7 +1617,8 @@ function renderAdmin() {
   const tab = (k, ikon, l) => '<button data-aksi="admin-tab" data-tab="' + k + '" class="' + (S.admin.tab === k ? 'aktif' : '') + '">' + ikon + ' ' + l + '</button>';
   app().innerHTML =
     '<div class="bar-atas"><div class="wrap"><div class="tajuk">' + htmlLogo() + '<span class="tajuk-teks">Panel Admin</span><span class="peranan-cip">' + esc(a.label) + '</span></div>' +
-    '<button class="btn-teks" data-aksi="admin-keluar">' + I.keluar + ' Keluar</button></div></div>' +
+    '<div class="bar-kanan">' + (a.jenis === 'CEO' || a.jenis === 'YDP' ? '<button class="btn-teks" data-aksi="tukar-kata-laluan" aria-label="Tukar kata laluan">' + I.kunci + '<span class="teks-lebar"> Kata laluan</span></button>' : '') +
+    '<button class="btn-teks" data-aksi="admin-keluar">' + I.keluar + ' Keluar</button></div></div></div>' +
     '<div class="segmen-wrap"><div class="wrap"><div class="segmen" id="segmen"></div></div></div>' +
     '<nav class="tab-admin"><div class="wrap">' + (a.grand ? '<button data-aksi="admin-tab" data-tab="grand" class="' + (S.admin.tab === 'grand' ? 'aktif' : '') + '">' + I.grand + ' Grand Dashboard<span class="bil-mesej' + (S.admin.mesejBaru ? '' : ' tersembunyi') + '">' + (S.admin.mesejBaru || '') + '</span></button>' : '') + tab('bulan', I.kalendar, 'Laporan') + tab('analisis', I.carta, 'Analisis') + tab('tahunan', I.grid, 'Rekod Tahunan') + tab('profil', I.orang, 'Profil Guru') +
       (a.jenis !== 'YDP' ? tab('pautan', I.pautan, 'Pautan') : '') + '</div></nav>' +
@@ -2099,17 +2103,16 @@ function htmlGrand() {
 function htmlKotakMesej() {
   const A = S.admin, saya = A.akses.jenis;
   const tajuk = saya === 'YDP' ? 'Pandangan &amp; panduan kepada CEO' : 'Pandangan YDP-MIS';
-  return '<section class="carta kotak-mesej" id="kotak-mesej"><div class="km-kepala"><div><h3>' + I.mesej + ' ' + tajuk + '</h3><p class="sub">Hanya YDP-MIS dan CEO boleh membaca ruangan ini.</p></div>' +
+  return '<section class="carta kotak-mesej" id="kotak-mesej"><div class="km-kepala"><h3>' + I.mesej + ' ' + tajuk + '</h3>' +
     '<button class="btn btn-garis btn-kecil" data-aksi="mesej-segar" aria-label="Muat semula mesej">' + I.segar + '</button></div>' +
     '<div class="km-senarai" id="km-senarai">' + htmlSenaraiMesej() + '</div>' +
-    '<div class="km-tulis"><textarea id="teks-mesej" maxlength="2000" placeholder="' + (saya === 'YDP' ? 'Tulis pandangan atau panduan untuk CEO…' : 'Balas kepada YDP-MIS…') + '" aria-label="Mesej"></textarea>' +
-    '<button class="btn btn-utama" data-aksi="hantar-mesej">' + I.hantar + ' Hantar</button></div>' +
-    '<p class="kecil km-nota">Mesej akan merujuk ' + esc((A.grand && A.grand.bulan.label) || '') + '.</p></section>';
+    '<div class="km-tulis"><textarea id="teks-mesej" maxlength="2000" placeholder="Tulis mesej…" aria-label="Mesej"></textarea>' +
+    '<button class="btn btn-utama" data-aksi="hantar-mesej">' + I.hantar + ' Hantar</button></div></section>';
 }
 function htmlSenaraiMesej() {
   const m = S.admin.mesej;
   if (!m) return '<div class="km-kosong"><span class="spinner kecil"></span></div>';
-  if (!m.length) return '<div class="km-kosong">' + (S.admin.akses.jenis === 'YDP' ? 'Belum ada mesej. Pandangan anda akan sampai kepada CEO sahaja.' : 'Belum ada pandangan daripada YDP-MIS.') + '</div>';
+  if (!m.length) return '';
   return m.map(x => '<div class="km-mesej' + (x.saya ? ' saya' : '') + '"><div class="km-buih">' + esc(x.mesej).replace(/\n/g, '<br>') + '</div>' +
     '<div class="km-meta">' + esc(x.label) + ' · ' + esc(fmtMasaPenuh(x.masa)) + (x.berkenaan ? ' · ' + esc(x.berkenaan) : '') + (x.saya && x.dibaca ? ' · dibaca' : '') + '</div></div>').join('');
 }
@@ -2162,6 +2165,31 @@ function htmlPautan() {
     '<li><b>Pembetulan:</b> Butiran → Kembalikan kepada guru.</li>' +
     '</ul></section>';
   return h + '</div>';
+}
+function bukaTukarKataLaluan() {
+  bukaModal('<div class="lm"><div class="avatar" style="background:var(--hijau-muda);color:var(--hijau)">' + I.kunci + '</div><h2>Tukar kata laluan</h2>' +
+    '<form data-borang="tukar-kata-laluan" autocomplete="on">' +
+    '<input type="text" name="username" value="' + esc(S.admin.akses.label) + '" autocomplete="username" hidden>' +
+    '<label for="kl-lama">Kata laluan semasa</label><input id="kl-lama" type="password" autocomplete="current-password" required>' +
+    '<label for="kl-baru" style="margin-top:12px">Kata laluan baharu</label><input id="kl-baru" type="password" autocomplete="new-password" minlength="8" required>' +
+    '<label for="kl-ulang" style="margin-top:12px">Ulang kata laluan baharu</label><input id="kl-ulang" type="password" autocomplete="new-password" required>' +
+    '<p class="ralat" id="kl-ralat"></p><button class="btn btn-utama btn-penuh" type="submit">' + I.semak + ' Simpan</button></form></div>');
+  setTimeout(() => { const i = $('#kl-lama'); if (i) i.focus(); }, 120);
+}
+async function tukarKataLaluan(f) {
+  const lama = $('#kl-lama', f).value, baru = $('#kl-baru', f).value, ulang = $('#kl-ulang', f).value;
+  const ralat = $('#kl-ralat', f); ralat.textContent = '';
+  if (baru.length < 8) { ralat.textContent = 'Kata laluan baharu mesti sekurang-kurangnya 8 aksara.'; $('#kl-baru', f).focus(); return; }
+  if (baru !== ulang) { ralat.textContent = 'Kata laluan baharu tidak sama.'; $('#kl-ulang', f).focus(); return; }
+  muat(true, 'Menyimpan…');
+  try {
+    await api('apiTukarKataLaluan', S.admin.token, lama, baru);
+    tutupModal(true);
+    toast('Kata laluan ditukar.', 'ok');
+  } catch (e) {
+    if (/SESI_TAMAT/.test((e && e.message) || '')) { sesiTamat(mesejRalat(e)); return; }
+    ralat.textContent = mesejRalat(e);
+  } finally { muat(false); }
 }
 function keluarAdmin() { S.admin = null; simpanan.del('dhqc_admin'); sorokTip(); keLaman(); }
 
@@ -2229,6 +2257,7 @@ const AKSI = {
   // admin
   'admin-tab': el => { S.admin.tab = el.dataset.tab; sorokTip(); renderAdminIsi(); },
   'admin-keluar': () => keluarAdmin(),
+  'tukar-kata-laluan': () => bukaTukarKataLaluan(),
   'admin-tapis': el => { S.admin.penapis = S.admin.penapis === el.dataset.nilai ? 'SEMUA' : el.dataset.nilai; renderAdminIsi(); },
   'admin-segar': () => muatAdminBulan(S.admin.bulan),
   'admin-butiran': el => bukaButiranAdmin(el.dataset.id),
@@ -2264,6 +2293,7 @@ document.addEventListener('submit', e => {
   if (f.dataset.borang === 'log-masuk-guru') logMasukGuru(f);
   if (f.dataset.borang === 'log-masuk-admin') logMasukAdmin(f);
   if (f.dataset.borang === 'profil-guru') simpanProfil(f);
+  if (f.dataset.borang === 'tukar-kata-laluan') tukarKataLaluan(f);
 });
 document.addEventListener('input', e => {
   const t = e.target;
