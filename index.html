@@ -469,10 +469,8 @@ table.jadual-kelas{width:100%;border-collapse:collapse;font-size:14px;margin:4px
 .senarai-peranan small{display:block;font-size:11.5px;color:var(--teks-3);font-family:ui-monospace,Menlo,monospace}
 
 
-/* ---------- Grand Dashboard & ruangan mesej ---------- */
-.tab-admin .bil-mesej{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--merah);color:#fff;font-size:11px;font-weight:800;margin-left:4px}
+/* ---------- Grand Dashboard ---------- */
 .kpi.enam .kpi-v{font-size:24px}
-.mesej-baru{width:100%;text-align:left;cursor:pointer;border:1px solid #F0D48A}
 #grand-isi{transition:opacity .2s}
 #grand-isi.memuat-semula{opacity:.45;pointer-events:none}
 .jadual-grand th:first-child{position:sticky;left:0;background:var(--kertas);z-index:1;white-space:nowrap}
@@ -500,20 +498,6 @@ table.jadual-kelas{width:100%;border-collapse:collapse;font-size:14px;margin:4px
 .cg-paksi{position:relative;height:18px;margin:6px 44px 0 34px}
 .cg-paksi span{position:absolute;transform:translateX(-50%);font-size:11.5px;color:var(--teks-2);white-space:nowrap}
 @media (max-width:600px){.cg-paksi span.ganjil{display:none}}
-.kotak-mesej .km-kepala{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.kotak-mesej h3 svg{color:var(--hijau)}
-.km-senarai:empty{display:none}
-.km-senarai{max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:14px 0;padding:4px 2px}
-.km-kosong{color:var(--teks-3);font-size:13.5px;padding:18px 4px;text-align:center}
-.km-mesej{max-width:82%;align-self:flex-start}
-.km-mesej.saya{align-self:flex-end;text-align:right}
-.km-buih{display:inline-block;text-align:left;background:#F1EDE2;border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:14.5px;line-height:1.5;white-space:normal;word-wrap:break-word}
-.km-mesej.saya .km-buih{background:var(--hijau);color:#F4EEDD;border-radius:14px 14px 4px 14px}
-.km-meta{font-size:11.5px;color:var(--teks-3);margin-top:3px}
-.km-tulis{display:flex;gap:8px;align-items:flex-end}
-.km-tulis textarea{flex:1;min-height:52px;max-height:160px;border:1.5px solid var(--garis);border-radius:12px;padding:10px 12px;font-size:15px;resize:vertical;outline:none;background:#fff}
-.km-tulis textarea:focus{border-color:var(--hijau-2);box-shadow:0 0 0 4px rgba(27,122,94,.12)}
-.km-nota{margin:6px 0 0}
 @media (min-width:900px){.kpi.enam{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:1180px){.kpi.enam{grid-template-columns:repeat(6,1fr)}}
 
@@ -664,7 +648,6 @@ const I = {
   undur: ik('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'),
   info: ik('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'),
   carta: ik('<path d="M3 3v18h18"/><path d="M8 17v-4M13 17V9M18 17V6"/>'),
-  mesej: ik('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'),
   grand: ik('<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>'),
 };
 
@@ -672,7 +655,7 @@ const I = {
 // PEMALAR & KEADAAN
 // =====================================================================
 // Mesti SAMA dengan VERSI_APP dalam Code.gs
-const VERSI_APP = '2026.12.11-katalaluan';
+const VERSI_APP = '2026.12.11-tanpamesej';
 const BLN = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
 const NAMA_BULAN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
 const ST = {
@@ -1591,7 +1574,7 @@ function masukAdmin(token, data, akses) {
     token: token, akses: akses, tab: akses.grand ? 'grand' : 'bulan', kategori: data ? data.kategori : akses.kategori[0], data: data || null,
     bulan: data ? data.bulan.kunci : null, tahunan: null, penapis: 'SEMUA',
     analisis: null, anKat: akses.kategori.length > 1 ? 'SEMUA' : akses.kategori[0], anBulan: null, profilCari: '',
-    grand: null, mesej: null, mesejBaru: data ? data.mesejBaru || 0 : 0,
+    grand: null,
   };
   S.paparan = 'admin';
   renderAdmin();
@@ -1603,7 +1586,6 @@ async function muatAdminBulan(bulan) {
   if (!d || !S.admin) return;
   S.admin.data = d; S.admin.bulan = d.bulan.kunci; S.admin.kategori = d.kategori;
   if (d.akses) S.admin.akses = d.akses;
-  if (d.mesejBaru != null && S.admin.akses.grand) { S.admin.mesejBaru = d.mesejBaru; segarLencanaMesej(); }
   renderAdminIsi();
 }
 async function muatTahunan(tahun) {
@@ -1620,7 +1602,7 @@ function renderAdmin() {
     '<div class="bar-kanan">' + (a.jenis === 'CEO' || a.jenis === 'YDP' ? '<button class="btn-teks" data-aksi="tukar-kata-laluan" aria-label="Tukar kata laluan">' + I.kunci + '<span class="teks-lebar"> Kata laluan</span></button>' : '') +
     '<button class="btn-teks" data-aksi="admin-keluar">' + I.keluar + ' Keluar</button></div></div></div>' +
     '<div class="segmen-wrap"><div class="wrap"><div class="segmen" id="segmen"></div></div></div>' +
-    '<nav class="tab-admin"><div class="wrap">' + (a.grand ? '<button data-aksi="admin-tab" data-tab="grand" class="' + (S.admin.tab === 'grand' ? 'aktif' : '') + '">' + I.grand + ' Grand Dashboard<span class="bil-mesej' + (S.admin.mesejBaru ? '' : ' tersembunyi') + '">' + (S.admin.mesejBaru || '') + '</span></button>' : '') + tab('bulan', I.kalendar, 'Laporan') + tab('analisis', I.carta, 'Analisis') + tab('tahunan', I.grid, 'Rekod Tahunan') + tab('profil', I.orang, 'Profil Guru') +
+    '<nav class="tab-admin"><div class="wrap">' + (a.grand ? '<button data-aksi="admin-tab" data-tab="grand" class="' + (S.admin.tab === 'grand' ? 'aktif' : '') + '">' + I.grand + ' Grand Dashboard</button>' : '') + tab('bulan', I.kalendar, 'Laporan') + tab('analisis', I.carta, 'Analisis') + tab('tahunan', I.grid, 'Rekod Tahunan') + tab('profil', I.orang, 'Profil Guru') +
       (a.jenis !== 'YDP' ? tab('pautan', I.pautan, 'Pautan') : '') + '</div></nav>' +
     '<main class="wrap halaman-admin" id="admin-isi"></main>';
   renderAdminIsi();
@@ -1636,7 +1618,7 @@ function renderAdminIsi() {
     $('#segmen').innerHTML = a.kategori.map(k => { const x = r[k]; return '<button data-aksi="admin-kategori" data-kod="' + k + '" class="' + (A.kategori === k ? 'aktif' : '') + '"><b>' + LABEL_KAT[k] + '</b><small>' +
       (x ? (x.SELESAI + x.CUTI) + ' / ' + x.jumlah + ' lengkap' : '…') + '</small></button>'; }).join('');
   }
-  if (A.tab === 'grand') { el.innerHTML = htmlGrand(); if (!A.grand) muatGrand(); else { segarKotakMesej(); if (!A.mesej) muatMesej(); } }
+  if (A.tab === 'grand') { el.innerHTML = htmlGrand(); if (!A.grand) muatGrand(); }
   else if (A.tab === 'bulan') el.innerHTML = htmlAdminBulan();
   else if (A.tab === 'analisis') { el.innerHTML = htmlAnalisis(); if (!A.analisis) muatAnalisis(); }
   else if (A.tab === 'tahunan') { el.innerHTML = htmlTahunan(); if (!A.tahunan) muatTahunan(); }
@@ -2003,20 +1985,14 @@ async function muatGrand(bulan) {
   try {
     const d = await api('apiAdminGrand', A.token, bulan || (A.grand && A.grand.bulan.kunci) || null);
     if (!S.admin) return;
-    S.admin.grand = d; S.admin.mesejBaru = d.mesejBaru;
-    segarLencanaMesej();
-    if (S.admin.tab === 'grand') { renderAdminIsi(); if (!S.admin.mesej) muatMesej(); }
+    S.admin.grand = d;
+    if (S.admin.tab === 'grand') renderAdminIsi();
   } catch (e) {
     if (/SESI_TAMAT/.test((e && e.message) || '')) { sesiTamat(mesejRalat(e)); return; }
     toast(mesejRalat(e), 'ralat', 5000);
     const i = $('#grand-isi'); if (i) i.classList.remove('memuat-semula');
     else if (S.admin && S.admin.tab === 'grand') { const el = $('#admin-isi'); if (el) el.innerHTML = '<div class="kad kosong-senarai">Grand Dashboard tidak dapat dimuatkan. <button class="btn-pautan" data-aksi="grand-segar">Cuba lagi</button></div>'; }
   }
-}
-function segarLencanaMesej() {
-  const t = $('.tab-admin [data-tab="grand"] .bil-mesej');
-  const n = (S.admin && S.admin.mesejBaru) || 0;
-  if (t) { t.textContent = n; t.classList.toggle('tersembunyi', !n); }
 }
 function peratus(a, b) { return b ? Math.round(a / b * 100) : 0; }
 function htmlMeter(p) { return '<span class="meter"><i style="width:' + Math.min(100, p) + '%"></i></span>'; }
@@ -2051,9 +2027,8 @@ function htmlGrand() {
   const penapis = '<div class="alat"><label class="pilih-bulan">' + I.kalendar + '<select id="grand-bulan" aria-label="Bulan">' +
     g.senaraiBulan.map(b => '<option value="' + b.kunci + '"' + (b.kunci === g.bulan.kunci ? ' selected' : '') + '>' + esc(b.label) + '</option>').join('') + '</select></label>' +
     '<div class="alat-butang"><button class="btn btn-garis btn-kecil" data-aksi="grand-segar" aria-label="Muat semula">' + I.segar + '</button></div></div>';
-  const baru = A.mesejBaru ? '<button class="amaran mesej-baru" data-aksi="ke-mesej">' + I.info + '<div><b>' + A.mesejBaru + ' mesej baharu</b> daripada ' + (A.akses.jenis === 'CEO' ? 'YDP-MIS' : 'CEO') + '. Lihat →</div></button>' : '';
   const gGAQ = g.kumpulan[0].guru + g.kumpulan[1].guru, gAW = g.kumpulan[2].guru;
-  let h = penapis + baru + '<div id="grand-isi"><p class="kecil an-skop">GAQMIS &amp; Guru Al-Quran Awam · ' + bln + (g.bulan.semasa ? ' (bulan semasa — belum tamat)' : '') + '</p>' +
+  let h = penapis + '<div id="grand-isi"><p class="kecil an-skop">GAQMIS &amp; Guru Al-Quran Awam · ' + bln + (g.bulan.semasa ? ' (bulan semasa — belum tamat)' : '') + '</p>' +
     '<div class="kpi enam">' +
       htmlKpi('Guru aktif', nombor(j.guru), '', '<div class="kpi-d">GAQMIS ' + gGAQ + ' · Guru Awam ' + gAW + '</div>') +
       htmlKpi('Laporan lengkap', peratus(lengkap, j.guru) + '%', '', '<div class="kpi-d">' + lengkap + ' / ' + j.guru + ' guru · ' + j.lewat + ' lewat</div>') +
@@ -2096,56 +2071,8 @@ function htmlGrand() {
     '<section class="carta"><h3>Tiada laporan berulang <span class="kiraan">' + p.tiadaLaporan.length + '</span></h3><p class="sub">Tiada laporan sekurang-kurangnya 2 kali · ' + esc(p.bulan.join(', ') || '—') + '</p>' + (p.bulan.length >= 2 ? senarai(p.tiadaLaporan, 'Tiada guru dalam senarai ini.') : '<p class="kecil">Belum cukup data (perlu sekurang-kurangnya 2 bulan yang telah tamat).</p>') + '</section>' +
     '<section class="carta"><h3>Kurang jam berulang <span class="kiraan">' + p.kurangJam.length + '</span></h3><p class="sub">Full Time &amp; Guru Awam · sekurang-kurangnya 2 kali</p>' + (p.bulan.length >= 2 ? senarai(p.kurangJam, 'Tiada guru dalam senarai ini.') : '<p class="kecil">Belum cukup data.</p>') + '</section>' +
   '</div>';
-  h += htmlKotakMesej() + '</div>';
+  h += '</div>';
   return h;
-}
-// ---------- Ruangan YDP-MIS ↔ CEO ----------
-function htmlKotakMesej() {
-  const A = S.admin, saya = A.akses.jenis;
-  const tajuk = saya === 'YDP' ? 'Pandangan &amp; panduan kepada CEO' : 'Pandangan YDP-MIS';
-  return '<section class="carta kotak-mesej" id="kotak-mesej"><div class="km-kepala"><h3>' + I.mesej + ' ' + tajuk + '</h3>' +
-    '<button class="btn btn-garis btn-kecil" data-aksi="mesej-segar" aria-label="Muat semula mesej">' + I.segar + '</button></div>' +
-    '<div class="km-senarai" id="km-senarai">' + htmlSenaraiMesej() + '</div>' +
-    '<div class="km-tulis"><textarea id="teks-mesej" maxlength="2000" placeholder="Tulis mesej…" aria-label="Mesej"></textarea>' +
-    '<button class="btn btn-utama" data-aksi="hantar-mesej">' + I.hantar + ' Hantar</button></div></section>';
-}
-function htmlSenaraiMesej() {
-  const m = S.admin.mesej;
-  if (!m) return '<div class="km-kosong"><span class="spinner kecil"></span></div>';
-  if (!m.length) return '';
-  return m.map(x => '<div class="km-mesej' + (x.saya ? ' saya' : '') + '"><div class="km-buih">' + esc(x.mesej).replace(/\n/g, '<br>') + '</div>' +
-    '<div class="km-meta">' + esc(x.label) + ' · ' + esc(fmtMasaPenuh(x.masa)) + (x.berkenaan ? ' · ' + esc(x.berkenaan) : '') + (x.saya && x.dibaca ? ' · dibaca' : '') + '</div></div>').join('');
-}
-function segarKotakMesej() {
-  const l = $('#km-senarai'); if (!l) return;
-  l.innerHTML = htmlSenaraiMesej();
-  l.scrollTop = l.scrollHeight;
-}
-async function muatMesej() {
-  const A = S.admin; if (!A || !A.akses.grand) return;
-  try {
-    const r = await api('apiMesej', A.token);
-    if (!S.admin) return;
-    S.admin.mesej = r.mesej; S.admin.mesejBaru = 0;
-    segarLencanaMesej(); segarKotakMesej();
-    const b = $('.mesej-baru'); if (b) b.remove();
-  } catch (e) {
-    if (/SESI_TAMAT/.test((e && e.message) || '')) { sesiTamat(mesejRalat(e)); return; }
-    S.admin.mesej = S.admin.mesej || []; segarKotakMesej();
-    toast(mesejRalat(e), 'ralat', 5000);
-  }
-}
-async function hantarMesej() {
-  const t = $('#teks-mesej'); if (!t) return;
-  const teks = t.value.trim();
-  if (!teks) { toast('Tulis mesej dahulu.', 'ralat'); t.focus(); return; }
-  const A = S.admin;
-  const r = await cuba(() => api('apiHantarMesej', A.token, teks, (A.grand && A.grand.bulan.label) || ''), { muat: 'Menghantar…' });
-  if (!r || !S.admin) return;
-  S.admin.mesej = r.mesej;
-  t.value = '';
-  segarKotakMesej();
-  toast(A.akses.jenis === 'YDP' ? 'Dihantar kepada CEO.' : 'Dihantar kepada YDP-MIS.', 'ok');
 }
 
 function htmlPautan() {
@@ -2271,9 +2198,6 @@ const AKSI = {
   'admin-kembalikan': el => adminKembalikan(el.dataset.id),
   'an-cuba': () => muatAnalisis(),
   'grand-segar': () => muatGrand(),
-  'mesej-segar': () => muatMesej(),
-  'hantar-mesej': () => hantarMesej(),
-  'ke-mesej': () => { const k = $('#kotak-mesej'); if (k) k.scrollIntoView({ behavior: 'smooth', block: 'start' }); muatMesej(); },
   'wa-kongsi': () => { window.open('https://wa.me/?text=' + encodeURIComponent($('#teks-wa').value), '_blank', 'noopener'); },
   'wa-salin': () => salin($('#teks-wa').value),
   'salin-url': () => salin(pautanApp(S.admin.data)),
