@@ -431,6 +431,15 @@ table.jadual-kelas{width:100%;border-collapse:collapse;font-size:14px;margin:4px
 .senarai-pdf .pdf-kotak.ada{padding:10px 10px 10px 12px}
 .senarai-pdf .pdf-ikon{width:38px;height:38px}
 .lencana.kurang{background:var(--kuning-bg);color:var(--kuning-t)}
+.lencana.jawatan{background:#E7EFEA;color:var(--hijau-t);vertical-align:2px;margin-left:2px}
+.lencana.jawatan.pt{background:#EFEADC;color:#6B5310}
+.hadir-jumlah.kurang{color:var(--kuning-t)}
+.amaran-jam{background:var(--kuning-bg);color:var(--kuning-t);border:1px solid #EFD18A;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}
+.sahkan h3 svg{color:var(--kuning);vertical-align:-3px}
+.sahkan-medan{margin-top:12px}
+.sahkan-medan textarea{min-height:84px}
+@keyframes goyang{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.goyang{animation:goyang .3s;border-color:var(--merah)!important}
 .semakan span.amar{background:var(--kuning-bg);color:var(--kuning-t)}
 .ringkasan-hantar li.amar svg{color:var(--kuning)}
 .tab-guru button{font-size:13.5px;padding:10px 4px;position:relative}
@@ -456,6 +465,54 @@ table.jadual-kelas{width:100%;border-collapse:collapse;font-size:14px;margin:4px
 .senarai-peranan li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #F0EBDF;font-size:14px}
 .senarai-peranan li:first-child{border-top:0}
 .senarai-peranan small{display:block;font-size:11.5px;color:var(--teks-3);font-family:ui-monospace,Menlo,monospace}
+
+
+/* ---------- Grand Dashboard & ruangan mesej ---------- */
+.tab-admin .bil-mesej{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--merah);color:#fff;font-size:11px;font-weight:800;margin-left:4px}
+.kpi.enam .kpi-v{font-size:24px}
+.mesej-baru{width:100%;text-align:left;cursor:pointer;border:1px solid #F0D48A}
+#grand-isi{transition:opacity .2s}
+#grand-isi.memuat-semula{opacity:.45;pointer-events:none}
+.jadual-grand th:first-child{position:sticky;left:0;background:var(--kertas);z-index:1;white-space:nowrap}
+.jadual-grand thead th{white-space:nowrap}
+.jadual-grand td{white-space:nowrap}
+.jadual-grand tbody th{font-size:13px;font-weight:700;text-transform:none;letter-spacing:0;color:var(--teks)}
+.jadual-grand tr.jumlah th,.jadual-grand tr.jumlah td{font-weight:800;border-top:2px solid var(--garis)}
+.sel-meter,.sel-bar{display:inline-flex;align-items:center;gap:8px}
+.meter{display:inline-block;width:64px;height:6px;border-radius:3px;background:#EEE9DD;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--siri);border-radius:3px}
+.bar-sel{display:inline-block;width:80px;height:10px}
+.bar-sel i{display:block;height:100%;background:var(--siri);border-radius:0 3px 3px 0;min-width:1px}
+.legenda-carta.atas{margin:10px 0 0}
+.legenda-carta i.garis{width:14px;height:3px;border-radius:2px}
+.cg{margin-top:16px}
+.cg-plot{position:relative;height:170px;margin:0 44px 0 34px}
+.cg-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cg-svg polyline{fill:none;stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.cg-titik{position:absolute;width:8px;height:8px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--kertas);pointer-events:none}
+.cg-akhir{position:absolute;left:calc(100% + 8px);transform:translateY(-50%);font-size:12px;font-weight:800;white-space:nowrap;color:var(--teks)}
+.cg-lajur{position:absolute;inset:0}
+.cg-slot{position:absolute;top:0;bottom:0;outline:none;border-radius:6px}
+.cg-slot:hover,.cg-slot:focus-visible{background:rgba(23,33,28,.05)}
+.cg-slot:focus-visible{box-shadow:inset 0 0 0 2px var(--hijau-2)}
+.cg-paksi{position:relative;height:18px;margin:6px 44px 0 34px}
+.cg-paksi span{position:absolute;transform:translateX(-50%);font-size:11.5px;color:var(--teks-2);white-space:nowrap}
+@media (max-width:600px){.cg-paksi span.ganjil{display:none}}
+.kotak-mesej .km-kepala{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.kotak-mesej h3 svg{color:var(--hijau)}
+.km-senarai{max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:14px 0;padding:4px 2px}
+.km-kosong{color:var(--teks-3);font-size:13.5px;padding:18px 4px;text-align:center}
+.km-mesej{max-width:82%;align-self:flex-start}
+.km-mesej.saya{align-self:flex-end;text-align:right}
+.km-buih{display:inline-block;text-align:left;background:#F1EDE2;border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:14.5px;line-height:1.5;white-space:normal;word-wrap:break-word}
+.km-mesej.saya .km-buih{background:var(--hijau);color:#F4EEDD;border-radius:14px 14px 4px 14px}
+.km-meta{font-size:11.5px;color:var(--teks-3);margin-top:3px}
+.km-tulis{display:flex;gap:8px;align-items:flex-end}
+.km-tulis textarea{flex:1;min-height:52px;max-height:160px;border:1.5px solid var(--garis);border-radius:12px;padding:10px 12px;font-size:15px;resize:vertical;outline:none;background:#fff}
+.km-tulis textarea:focus{border-color:var(--hijau-2);box-shadow:0 0 0 4px rgba(27,122,94,.12)}
+.km-nota{margin:6px 0 0}
+@media (min-width:900px){.kpi.enam{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1180px){.kpi.enam{grid-template-columns:repeat(6,1fr)}}
 
 /* ---------- Analisis ---------- */
 .halaman-admin{--siri:#008A5E}
@@ -604,13 +661,15 @@ const I = {
   undur: ik('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'),
   info: ik('<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>'),
   carta: ik('<path d="M3 3v18h18"/><path d="M8 17v-4M13 17V9M18 17V6"/>'),
+  mesej: ik('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'),
+  grand: ik('<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>'),
 };
 
 // =====================================================================
 // PEMALAR & KEADAAN
 // =====================================================================
 // Mesti SAMA dengan VERSI_APP dalam Code.gs
-const VERSI_APP = '2026.12.10-telefon';
+const VERSI_APP = '2026.12.11-grand';
 const BLN = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
 const NAMA_BULAN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
 const ST = {
@@ -776,11 +835,21 @@ function tutupModal(senyap) {
 function sahkan(o) {
   return new Promise(res => {
     let jawapan = false;
-    bukaModal('<div class="sahkan"><h3>' + o.tajuk + '</h3><div class="sahkan-isi">' + (o.isi || '') + '</div><div class="sahkan-butang">' +
+    const m = o.medan;
+    bukaModal('<div class="sahkan"><h3>' + o.tajuk + '</h3><div class="sahkan-isi">' + (o.isi || '') + '</div>' +
+      (m ? '<div class="medan sahkan-medan"><label for="sahkan-teks" class="wajib">' + m.label + '</label><textarea id="sahkan-teks" maxlength="' + (m.maks || 500) + '" placeholder="' + esc(m.placeholder || '') + '">' + esc(m.nilai || '') + '</textarea></div>' : '') +
+      (o.selepas || '') + '<div class="sahkan-butang">' +
       '<button class="btn btn-garis" data-aksi="tutup-modal">' + (o.batal || 'Batal') + '</button>' +
       '<button class="btn ' + (o.kelas || 'btn-utama') + '" id="btn-sahkan">' + (o.butang || 'Ya') + '</button></div></div>',
       { bilaTutup: () => res(jawapan) });
-    $('#btn-sahkan').onclick = () => { jawapan = true; tutupModal(); };
+    const btn = $('#btn-sahkan'), teks = $('#sahkan-teks');
+    const semak = () => { if (teks) btn.setAttribute('aria-disabled', teks.value.trim() ? 'false' : 'true'); };
+    if (teks) { teks.addEventListener('input', semak); semak(); setTimeout(() => teks.focus(), 150); }
+    btn.onclick = () => {
+      if (teks && !teks.value.trim()) { teks.focus(); teks.classList.add('goyang'); setTimeout(() => teks.classList.remove('goyang'), 400); return; }
+      if (teks) m.nilai = teks.value.trim();
+      jawapan = true; tutupModal();
+    };
   });
 }
 function lightbox(src, nama, tanpaMuatTurun) {
@@ -923,7 +992,7 @@ function renderLaman() {
       '<div class="pilih-kumpulan">' +
         kat.map(k => '<button class="kumpulan ' + k.kod.toLowerCase() + '" data-aksi="pilih-kumpulan" data-kod="' + k.kod + '"><span class="ikon">' + IKON_KAT[k.kod]() + '</span>' +
           '<span><b>' + esc(k.label) + '</b><small>' + esc(k.penuh) + '</small></span><span class="kanan">' + I.kanan + '</span></button>').join('') +
-        '<button class="kumpulan admin" data-aksi="admin-masuk"><span class="ikon">' + I.kunci + '</span><span><b>Admin DHQc-MIS</b><small>Lajnah Tarbiah · CEO · Admin kumpulan · YDP-MIS</small></span><span class="kanan">' + I.kanan + '</span></button>' +
+        '<button class="kumpulan admin" data-aksi="admin-masuk"><span class="ikon">' + I.kunci + '</span><span><b>Admin DHQc-MIS</b></span><span class="kanan">' + I.kanan + '</span></button>' +
       '</div>' + htmlPasang() +
     '</main>' +
     '<footer>© ' + esc(d.pusat) + ' · ' + esc(d.organisasi) + '</footer>';
@@ -1003,9 +1072,8 @@ function kemajuan() {
   const diisi = Array.from(b.tarikh).filter(t => barisLengkap(t)).length;
   const k = { tarikh: b.tarikh.size, diisi: diisi, gambar: gambar, min: had.minGambar, pdf: b.pdfs.length, jam: jumlahJam(), sasaran: sasaranJam() };
   k.hadirLengkap = k.tarikh > 0 && diisi === k.tarikh;
-  k.jamKurang = k.hadirLengkap && k.jam < k.sasaran;
-  k.sebabOk = !k.jamKurang || !!b.sebabJam.trim();
-  k.lengkap = k.hadirLengkap && k.sebabOk && k.gambar >= k.min && k.pdf > 0;
+  k.jamKurang = k.sasaran > 0 && k.hadirLengkap && k.jam < k.sasaran;
+  k.lengkap = k.hadirLengkap && k.gambar >= k.min && k.pdf > 0;
   k.sibuk = b.gambar.some(x => x.uploading) || b.pdfMuat.length > 0;
   return k;
 }
@@ -1016,7 +1084,7 @@ function renderGuru() {
     '<button class="btn-teks" data-aksi="log-keluar">' + I.keluar + ' Keluar</button></div></div>' +
     '<main class="wrap halaman">' +
       '<section class="salam"><div class="avatar">' + esc(inisial(d.guru.nama)) + '</div><div><p>Assalamualaikum,</p><h2>' + esc(d.guru.nama) + '</h2><p>' + esc(d.guru.masjid) + (d.guru.daerah ? ' · ' + esc(d.guru.daerah) : '') + '</p>' +
-        '<span class="lencana-kat ' + kat.toLowerCase() + '">' + esc(d.guru.labelKategori || kat) + '</span></div></section>' +
+        '<span class="lencana-kat ' + kat.toLowerCase() + '">' + esc(d.guru.labelKategori || kat) + (d.guru.jawatan ? ' · ' + esc(d.guru.jawatan) : '') + '</span></div></section>' +
       htmlAmaranVersi(d.versi) +
       '<nav class="tab-guru"><button data-aksi="guru-tab" data-tab="semasa">' + I.kalendar + ' Bulan ini</button>' +
         '<button data-aksi="guru-tab" data-tab="arkib">' + I.fail + ' Laporan lepas</button>' +
@@ -1071,7 +1139,7 @@ function segarGuru(bahagian) {
 /** Nombor langkah & bar tindakan (tanpa melukis semula borang). */
 function segarSemakan() {
   const k = kemajuan();
-  [['no-2', k.hadirLengkap && k.sebabOk], ['no-3', k.gambar >= k.min], ['no-4', k.pdf > 0]].forEach(x => { const e = $('#' + x[0]); if (e) e.classList.toggle('siap', x[1]); });
+  [['no-2', k.hadirLengkap], ['no-3', k.gambar >= k.min], ['no-4', k.pdf > 0]].forEach(x => { const e = $('#' + x[0]); if (e) e.classList.toggle('siap', x[1]); });
   $('#bar-tindakan-luar').innerHTML = htmlBarTindakan();
 }
 function htmlBanner() {
@@ -1099,7 +1167,7 @@ function htmlBorang() {
       '<div class="medan"><label for="m-catatanTiada">Catatan (pilihan)</label><textarea id="m-catatanTiada" data-medan="catatanTiada" maxlength="1000">' + esc(b.catatanTiada) + '</textarea></div></section>';
   }
   const info = infoBulanGuru();
-  return '<section class="kad langkah"><div class="langkah-kepala"><div class="langkah-no" id="no-2">2</div><div><h3>Tarikh, hadir &amp; jam</h3><p class="sub">Sasaran ' + sasaranJam() + ' jam sebulan</p></div></div>' +
+  return '<section class="kad langkah"><div class="langkah-kepala"><div class="langkah-no" id="no-2">2</div><div><h3>Tarikh, hadir &amp; jam</h3><p class="sub">' + (sasaranJam() > 0 ? 'Sasaran ' + sasaranJam() + ' jam sebulan' : 'Part Time · tiada sasaran jam') + '</p></div></div>' +
       '<div class="kal-tajuk">' + esc(info.label) + '</div><div id="kal"></div><div id="senarai-hadir"></div><div id="kotak-jam"></div></section>' +
     '<section class="kad langkah"><div class="langkah-kepala"><div class="langkah-no" id="no-3">3</div><div><h3>Gambar kelas</h3><p class="sub">Minimum ' + had.minGambar + ' keping</p></div></div>' +
       '<div id="kotak-gambar"></div></section>' +
@@ -1127,7 +1195,7 @@ function jumlahJam() { const b = S.guru.borang; return Array.from(b.tarikh).redu
 function barisLengkap(t) { const b = S.guru.borang; return +b.hadir[t] > 0 && pilihanJam().indexOf(b.jam[t]) >= 0; }
 function teksJumlahHadir() {
   const k = kemajuan();
-  return k.tarikh + ' kelas · ' + jumlahHadir() + ' hadir · ' + k.jam + ' / ' + k.sasaran + ' jam' + (k.diisi < k.tarikh ? ' (' + (k.tarikh - k.diisi) + ' belum lengkap)' : '');
+  return k.tarikh + ' kelas · ' + jumlahHadir() + ' hadir · ' + k.jam + (k.sasaran > 0 ? ' / ' + k.sasaran : '') + ' jam' + (k.diisi < k.tarikh ? ' (' + (k.tarikh - k.diisi) + ' belum lengkap)' : '');
 }
 function htmlSenaraiHadir() {
   const b = S.guru.borang, s = Array.from(b.tarikh).sort();
@@ -1141,9 +1209,10 @@ function htmlSenaraiHadir() {
       '<span class="hadir-jam"><select data-jam="' + t + '"' + (j ? ' class="ok"' : '') + ' aria-label="Tempoh kelas ' + fmtTarikh(t) + '">' +
         '<option value=""' + (j ? '' : ' selected') + '>Jam?</option>' + pilihan.map(p => '<option value="' + p + '"' + (j === p ? ' selected' : '') + '>' + p + ' jam</option>').join('') + '</select></span></span>' +
       '<button type="button" class="hadir-buang" data-aksi="kal-hari" data-t="' + t + '" aria-label="Buang tarikh ' + fmtTarikh(t) + '">' + I.pangkah + '</button></div>';
-  }).join('') + '<div class="hadir-jumlah" id="jumlah-hadir">' + teksJumlahHadir() + '</div></div>';
+  }).join('') + '<div class="hadir-jumlah' + (kemajuan().jamKurang ? ' kurang' : '') + '" id="jumlah-hadir">' + teksJumlahHadir() + '</div></div>';
 }
 function htmlKotakJam() {
+  return '';  // amaran jam kurang kini dipaparkan sebagai pop-up semasa menekan Hantar
   const k = kemajuan();
   if (!k.jamKurang) return '';
   return '<div class="jam-kurang"><label for="m-sebabJam" class="jk-atas">' + I.amaran + '<span>' + k.jam + ' jam — kurang daripada sasaran ' + k.sasaran + ' jam. Nyatakan sebab:</span></label>' +
@@ -1259,7 +1328,7 @@ function htmlBarTindakan() {
   const item = (ok, t, amaran) => '<span class="' + (ok ? 'ok' : (amaran ? 'amar' : '')) + '">' + (ok ? I.semak : (amaran ? I.amaran : '○')) + ' ' + t + '</span>';
   return '<div class="bar-tindakan"><div class="bar-tindakan-in"><div class="semakan">' +
     item(k.hadirLengkap, !k.tarikh ? 'Tarikh & hadir' : (k.hadirLengkap ? k.tarikh + ' kelas' : 'Hadir & jam ' + k.diisi + '/' + k.tarikh)) +
-    item(k.hadirLengkap && k.jam >= k.sasaran || k.jamKurang && k.sebabOk, 'Jam ' + k.jam + '/' + k.sasaran, k.jamKurang && !k.sebabOk) +
+    (k.sasaran > 0 ? item(k.hadirLengkap && k.jam >= k.sasaran, 'Jam ' + k.jam + '/' + k.sasaran, k.jamKurang) : item(k.hadirLengkap, 'Jam ' + k.jam)) +
     item(k.gambar >= k.min, 'Gambar ' + k.gambar + '/' + k.min) + item(k.pdf > 0, 'PDF' + (k.pdf ? ' ' + k.pdf : '')) + '</div>' +
     '<div class="bar-butang"><button class="btn btn-garis" data-aksi="simpan-draf">Simpan</button>' +
     '<button class="btn btn-utama" data-aksi="hantar"' + (k.lengkap && !k.sibuk ? '' : ' aria-disabled="true"') + '>' + I.hantar + ' Hantar laporan</button></div></div></div>';
@@ -1375,25 +1444,30 @@ async function hantarLaporan() {
   if (!k.lengkap) {
     const kurang = [];
     if (!k.tarikh) kurang.push('tarikh kelas'); else if (!k.hadirLengkap) kurang.push('hadir & jam bagi setiap tarikh');
-    if (k.jamKurang && !k.sebabOk) kurang.push('sebab jam kurang daripada ' + k.sasaran);
     if (k.gambar < k.min) kurang.push(k.min + ' gambar');
     if (!k.pdf) kurang.push('PDF kehadiran');
     toast('Belum lengkap — perlu ' + kurang.join(', ') + '.', 'ralat', 4500);
     let sasar = null;
     if (k.tarikh && !k.hadirLengkap) sasar = $$('[data-hadir],[data-jam]').find(x => x.dataset.jam ? !x.value : !(+x.value > 0));
-    else if (k.jamKurang && !k.sebabOk) sasar = $('#m-sebabJam');
     if (sasar) { sasar.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => sasar.focus(), 350); }
     return;
   }
   const b = S.guru.borang;
-  const ok = await sahkan({
-    tajuk: 'Hantar laporan ' + esc(infoBulanGuru().label) + '?',
-    isi: '<ul class="ringkasan-hantar"><li>' + I.semak + '<span><b>' + b.tarikh.size + ' kelas · ' + jumlahHadir() + ' hadir · ' + k.jam + ' jam</b></span></li>' +
-      (k.jamKurang ? '<li class="amar">' + I.amaran + '<span>Kurang ' + (k.sasaran - k.jam) + ' jam: ' + esc(b.sebabJam) + '</span></li>' : '') +
-      '<li>' + I.semak + '<span>' + k.gambar + ' gambar · ' + k.pdf + ' PDF</span></li></ul>' +
-      '<p class="kecil">' + I.kunci + ' Selepas dihantar, laporan tidak boleh diubah.</p>',
-    butang: I.hantar + ' Hantar',
-  });
+  const ringkasan = '<ul class="ringkasan-hantar"><li>' + I.semak + '<span><b>' + b.tarikh.size + ' kelas · ' + jumlahHadir() + ' hadir · ' + k.jam + ' jam</b></span></li>' +
+    '<li>' + I.semak + '<span>' + k.gambar + ' gambar · ' + k.pdf + ' PDF</span></li></ul>' +
+    '<p class="kecil">' + I.kunci + ' Selepas dihantar, laporan tidak boleh diubah.</p>';
+  let ok;
+  if (k.jamKurang) {
+    const medan = { label: 'Kenapa tidak cukup ' + k.sasaran + ' jam?', nilai: b.sebabJam, placeholder: 'cth: cuti sekolah, masjid digunakan untuk program lain, guru sakit', maks: 500 };
+    ok = await sahkan({
+      tajuk: I.amaran + ' Jam tidak mencukupi',
+      isi: '<div class="amaran-jam"><b>' + k.jam + ' jam</b> bulan ini — kurang <b>' + (k.sasaran - k.jam) + ' jam</b> daripada sasaran ' + k.sasaran + ' jam. Nyatakan sebab sebelum menghantar.</div>',
+      medan: medan, selepas: ringkasan, butang: I.hantar + ' Hantar laporan',
+    });
+    if (ok) b.sebabJam = medan.nilai;
+  } else {
+    ok = await sahkan({ tajuk: 'Hantar laporan ' + esc(infoBulanGuru().label) + '?', isi: ringkasan, butang: I.hantar + ' Hantar' });
+  }
   if (!ok) return;
   const d = await cuba(() => api('apiSimpanLaporan', S.guru.token, payload('hantar')), { muat: 'Menghantar…' });
   if (!d) return;
@@ -1445,7 +1519,7 @@ function htmlProfilGuru() {
       sel('jantina', 'Jantina', p.jantina, pl.jantina, 1) +
       inp('tarikhLahir', 'Tarikh lahir', p.tarikhLahir, { wajib: 1, jenis: 'date', attr: ' max="' + esc(S.guru.data.hariIni) + '"', bantu: umur != null ? 'Umur: ' + umur + ' tahun' : '' }) +
     '</div><div class="medan">' + lbl('alamat', 'Alamat', 1) + '<textarea id="p-alamat" name="alamat" maxlength="300" autocomplete="street-address">' + esc(p.alamat || '') + '</textarea></div>' +
-    '<h3 class="profil-tajuk">Kelas</h3><div class="dua">' +
+    '<h3 class="profil-tajuk">Kelas</h3>' + (p.jawatan ? '<p class="kecil" style="margin:6px 0 0">Jawatan: <b>' + esc(p.jawatan) + '</b> (ditetapkan oleh DHQc-MIS)</p>' : '') + '<div class="dua">' +
       inp('masjid', 'Tempat mengajar', p.masjid, { wajib: 1, ph: 'Masjid / surau', attr: ' maxlength="200"' }) +
       sel('bahagian', 'Bahagian', p.bahagian, pl.bahagian, 1) +
       inp('jadual', 'Jadual kelas', p.jadual, { ph: 'cth: Isnin & Rabu, 8.30 malam', attr: ' maxlength="200"' }) +
@@ -1491,7 +1565,7 @@ async function keluarGuru() {
 // ADMIN
 // =====================================================================
 function bukaLogMasukAdmin() {
-  bukaModal('<div class="lm"><div class="avatar" style="background:var(--hijau-muda);color:var(--hijau)">' + I.kunci + '</div><h2>Log masuk admin</h2><p class="lm-masjid">Lajnah Tarbiah · CEO · Admin · YDP-MIS</p>' +
+  bukaModal('<div class="lm"><div class="avatar" style="background:var(--hijau-muda);color:var(--hijau)">' + I.kunci + '</div><h2>Log masuk admin</h2>' +
     '<form data-borang="log-masuk-admin"><label for="kl">Kata laluan</label><input id="kl" type="password" autocomplete="current-password" required>' +
     '<p class="ralat" id="lm-ralat"></p><button class="btn btn-utama btn-penuh" type="submit">Masuk ' + I.kanan + '</button></form></div>');
   setTimeout(() => { const i = $('#kl'); if (i) i.focus(); }, 120);
@@ -1511,9 +1585,10 @@ async function logMasukAdmin(f) {
 function masukAdmin(token, data, akses) {
   akses = akses || (data && data.akses) || { jenis: 'TARBIAH', label: 'Admin', kategori: ['GAQMIS', 'AWAM'], ubah: true, muatTurun: true, penuh: true };
   S.admin = {
-    token: token, akses: akses, tab: 'bulan', kategori: data ? data.kategori : akses.kategori[0], data: data || null,
+    token: token, akses: akses, tab: akses.grand ? 'grand' : 'bulan', kategori: data ? data.kategori : akses.kategori[0], data: data || null,
     bulan: data ? data.bulan.kunci : null, tahunan: null, penapis: 'SEMUA',
     analisis: null, anKat: akses.kategori.length > 1 ? 'SEMUA' : akses.kategori[0], anBulan: null, profilCari: '',
+    grand: null, mesej: null, mesejBaru: data ? data.mesejBaru || 0 : 0,
   };
   S.paparan = 'admin';
   renderAdmin();
@@ -1525,6 +1600,7 @@ async function muatAdminBulan(bulan) {
   if (!d || !S.admin) return;
   S.admin.data = d; S.admin.bulan = d.bulan.kunci; S.admin.kategori = d.kategori;
   if (d.akses) S.admin.akses = d.akses;
+  if (d.mesejBaru != null && S.admin.akses.grand) { S.admin.mesejBaru = d.mesejBaru; segarLencanaMesej(); }
   renderAdminIsi();
 }
 async function muatTahunan(tahun) {
@@ -1540,7 +1616,7 @@ function renderAdmin() {
     '<div class="bar-atas"><div class="wrap"><div class="tajuk">' + htmlLogo() + '<span class="tajuk-teks">Panel Admin</span><span class="peranan-cip">' + esc(a.label) + '</span></div>' +
     '<button class="btn-teks" data-aksi="admin-keluar">' + I.keluar + ' Keluar</button></div></div>' +
     '<div class="segmen-wrap"><div class="wrap"><div class="segmen" id="segmen"></div></div></div>' +
-    '<nav class="tab-admin"><div class="wrap">' + tab('bulan', I.kalendar, 'Laporan') + tab('analisis', I.carta, 'Analisis') + tab('tahunan', I.grid, 'Rekod Tahunan') + tab('profil', I.orang, 'Profil Guru') +
+    '<nav class="tab-admin"><div class="wrap">' + (a.grand ? '<button data-aksi="admin-tab" data-tab="grand" class="' + (S.admin.tab === 'grand' ? 'aktif' : '') + '">' + I.grand + ' Grand Dashboard<span class="bil-mesej' + (S.admin.mesejBaru ? '' : ' tersembunyi') + '">' + (S.admin.mesejBaru || '') + '</span></button>' : '') + tab('bulan', I.kalendar, 'Laporan') + tab('analisis', I.carta, 'Analisis') + tab('tahunan', I.grid, 'Rekod Tahunan') + tab('profil', I.orang, 'Profil Guru') +
       (a.jenis !== 'YDP' ? tab('pautan', I.pautan, 'Pautan') : '') + '</div></nav>' +
     '<main class="wrap halaman-admin" id="admin-isi"></main>';
   renderAdminIsi();
@@ -1551,18 +1627,21 @@ function renderAdminIsi() {
   $$('.tab-admin button').forEach(b => b.classList.toggle('aktif', b.dataset.tab === A.tab));
   const sw = $('.segmen-wrap');
   if (sw) {
-    sw.classList.toggle('tersembunyi', a.kategori.length < 2 || A.tab === 'analisis' || A.tab === 'pautan');
+    sw.classList.toggle('tersembunyi', a.kategori.length < 2 || A.tab === 'analisis' || A.tab === 'pautan' || A.tab === 'grand');
     const r = (A.data && A.data.ringkasan) || {};
     $('#segmen').innerHTML = a.kategori.map(k => { const x = r[k]; return '<button data-aksi="admin-kategori" data-kod="' + k + '" class="' + (A.kategori === k ? 'aktif' : '') + '"><b>' + LABEL_KAT[k] + '</b><small>' +
       (x ? (x.SELESAI + x.CUTI) + ' / ' + x.jumlah + ' lengkap' : '…') + '</small></button>'; }).join('');
   }
-  if (A.tab === 'bulan') el.innerHTML = htmlAdminBulan();
+  if (A.tab === 'grand') { el.innerHTML = htmlGrand(); if (!A.grand) muatGrand(); else { segarKotakMesej(); if (!A.mesej) muatMesej(); } }
+  else if (A.tab === 'bulan') el.innerHTML = htmlAdminBulan();
   else if (A.tab === 'analisis') { el.innerHTML = htmlAnalisis(); if (!A.analisis) muatAnalisis(); }
   else if (A.tab === 'tahunan') { el.innerHTML = htmlTahunan(); if (!A.tahunan) muatTahunan(); }
   else if (A.tab === 'profil') el.innerHTML = htmlProfilAdmin();
   else el.innerHTML = htmlPautan();
 }
-function kurangJamBaris(b, d) { return b.status === 'SELESAI' && b.adaKelas && +b.jumlahJam < d.sasaranJam; }
+function kurangJamBaris(b) { return b.status === 'SELESAI' && b.adaKelas && b.sasaran > 0 && +b.jumlahJam < b.sasaran; }
+function htmlJawatan(j) { return j ? '<span class="lencana jawatan' + (j === 'Part Time' ? ' pt' : '') + '">' + esc(j) + '</span>' : ''; }
+function teksJam(jam, sasaran) { return (jam || 0) + (sasaran > 0 ? '/' + sasaran : '') + ' jam'; }
 function htmlAdminBulan() {
   const d = S.admin.data, a = S.admin.akses;
   if (!d) return '<div class="rangka"><span class="spinner"></span><div>Memuatkan…</div></div>';
@@ -1576,7 +1655,7 @@ function htmlAdminBulan() {
         (a.ubah ? '<button class="btn btn-garis btn-kecil" data-aksi="admin-wa-semua">' + I.wa + ' Peringatan</button>' : '') +
         (a.muatTurun ? '<button class="btn btn-garis btn-kecil" data-aksi="admin-csv">' + I.grid + ' CSV</button><button class="btn btn-utama btn-kecil" data-aksi="admin-zip">' + I.muatTurun + ' Semua PDF (ZIP)</button>' : '') +
         '<button class="btn btn-garis btn-kecil" data-aksi="admin-segar" aria-label="Muat semula">' + I.segar + '</button></div></div>' +
-    '<section class="kad ringkasan-admin"><div class="ra-tajuk"><div><div class="label-kecil">' + esc(d.labelKategori) + ' · sasaran ' + d.sasaranJam + ' jam</div><h2>' + esc(d.bulan.label) + '</h2>' +
+    '<section class="kad ringkasan-admin"><div class="ra-tajuk"><div><div class="label-kecil">' + esc(d.labelKategori) + ' · sasaran ' + (d.kategori === 'GAQMIS' ? 'Full Time ' : '') + d.sasaranJam + ' jam</div><h2>' + esc(d.bulan.label) + '</h2>' +
       '<small>' + fmtTarikh(d.bulan.mula) + ' – ' + fmtTarikh(d.bulan.akhir) + ' · ' + k.jumlah + ' guru</small></div>' + htmlCincin(k) + '</div>' +
       htmlBar(k) + htmlStatistik(k, pen, 'admin-tapis') + '</section>' +
     '<div class="jadual-admin"><div class="ja-kepala"><span>Guru</span><span>Status</span><span>Kelas &amp; jam</span><span>Bukti</span><span>Dihantar</span><span></span></div>' +
@@ -1593,9 +1672,9 @@ function htmlBarisAdmin(b) {
   const pdfs = senaraiPdfRekod(b);
   const perluIngat = a.ubah && b.wa && (b.status === 'BELUM' || b.status === 'DRAF' || b.status === 'DIKEMBALIKAN');
   return '<div class="baris-admin st-' + st.w + '">' +
-    '<div class="ba-nama"><b>' + esc(b.nama) + '</b><small>' + esc(b.masjid) + (b.daerah ? ' · ' + esc(b.daerah) : '') + '</small></div>' +
-    '<div class="ba-status"><span class="pil">' + st.label + '</span>' + (b.lewat ? '<span class="lencana lewat">Lewat</span>' : '') + (kurangJamBaris(b, d) ? '<span class="lencana kurang">Kurang jam</span>' : '') + '</div>' +
-    '<div class="ba-info"><span>' + (b.status === 'CUTI' ? esc(b.sebab || 'Tiada kelas') : I.kalendar + ' ' + (b.tarikh ? b.tarikh.length : 0) + ' kelas' + (b.jumlahJam !== '' && b.jumlahJam != null && b.adaKelas ? ' · ' + b.jumlahJam + '/' + d.sasaranJam + ' jam' : '')) + '</span>' +
+    '<div class="ba-nama"><b>' + esc(b.nama) + ' ' + htmlJawatan(b.jawatan) + '</b><small>' + esc(b.masjid) + (b.daerah ? ' · ' + esc(b.daerah) : '') + '</small></div>' +
+    '<div class="ba-status"><span class="pil">' + st.label + '</span>' + (b.lewat ? '<span class="lencana lewat">Lewat</span>' : '') + (kurangJamBaris(b) ? '<span class="lencana kurang">Kurang jam</span>' : '') + '</div>' +
+    '<div class="ba-info"><span>' + (b.status === 'CUTI' ? esc(b.sebab || 'Tiada kelas') : I.kalendar + ' ' + (b.tarikh ? b.tarikh.length : 0) + ' kelas' + (b.jumlahJam !== '' && b.jumlahJam != null && b.adaKelas ? ' · ' + teksJam(b.jumlahJam, b.sasaran) : '')) + '</span>' +
       '<span>' + I.kamera + ' ' + (b.gambar ? b.gambar.length : 0) + ' &nbsp;' + I.fail + ' ' + (pdfs.length || '—') + '</span>' +
       '<span>' + (b.dihantar ? I.jam + ' ' + fmtMasa(b.dihantar) : (b.dikemaskini ? 'Draf ' + fmtMasa(b.dikemaskini) : '—')) + '</span></div>' +
     '<div class="ba-aksi"><button class="btn btn-garis btn-kecil" data-aksi="admin-butiran" data-id="' + esc(b.id) + '">Butiran</button>' +
@@ -1606,7 +1685,7 @@ function htmlBarisAdmin(b) {
 }
 function htmlDlProfil(p) {
   const r = (dt, dd) => '<dt>' + dt + '</dt><dd>' + (dd ? dd : '<span class="kosong">—</span>') + '</dd>';
-  return '<dl class="dl-profil">' + r('No. telefon', esc(fmtTel(p.telefon))) + r('Jantina', esc(p.jantina)) +
+  return '<dl class="dl-profil">' + (p.jawatan ? r('Jawatan', esc(p.jawatan)) : '') + r('No. telefon', esc(fmtTel(p.telefon))) + r('Jantina', esc(p.jantina)) +
     r('Tarikh lahir', p.tarikhLahir ? fmtTarikh(p.tarikhLahir) + (p.umur != null ? ' · ' + p.umur + ' tahun' : '') : '') +
     r('Alamat', esc(p.alamat).replace(/\n/g, '<br>')) + r('Tempat mengajar', esc(p.masjid)) + r('Bahagian', esc(p.bahagian)) +
     r('Jadual kelas', esc(p.jadual)) + r('Pelajar berdaftar', p.bilPelajar ? esc(p.bilPelajar) + ' orang' : '') +
@@ -1624,10 +1703,10 @@ function bukaButiranAdmin(id) {
       baris('Ada kelas', b.adaKelas === true ? 'Ya' : b.adaKelas === false ? 'Tidak' : '') + baris('Sebab', esc(b.sebab)) +
       baris('Tarikh, hadir &amp; jam', b.kelas && b.kelas.length ? '<div class="tarikh-cip">' + b.kelas.map(k => '<span>' + fmtTarikh(k.tarikh, false) + ' · ' + (k.hadir > 0 ? k.hadir + ' org' : '–') + ' · ' + (k.jam > 0 ? k.jam + ' jam' : '–') + '</span>').join('') + '</div>' : '') +
       baris('Jumlah', b.adaKelas ? (b.tarikh || []).length + ' kelas · ' + (b.jumlahHadir || 0) + ' hadir' + (b.purataHadir ? ' (purata ' + esc(b.purataHadir) + ')' : '') : '') +
-      baris('Jam', b.adaKelas ? esc(b.jumlahJam || 0) + ' / ' + d.sasaranJam + ' jam' + (kurangJamBaris(b, d) ? ' <span class="lencana kurang">Kurang</span>' : '') : '') +
+      baris('Jam', b.adaKelas ? (b.sasaran > 0 ? esc(b.jumlahJam || 0) + ' / ' + b.sasaran + ' jam' : esc(b.jumlahJam || 0) + ' jam · Part Time, tiada sasaran') + (kurangJamBaris(b) ? ' <span class="lencana kurang">Kurang</span>' : '') : '') +
       baris('Sebab jam kurang', esc(b.sebabJam)) +
       baris('Catatan', esc(b.catatan).replace(/\n/g, '<br>')) + baris('Dihantar', fmtMasa(b.dihantar)) + '</dl>';
-  bukaModal('<div class="butiran"><div class="butiran-kepala st-' + st.w + '"><div class="avatar" style="margin:0">' + esc(inisial(b.nama)) + '</div><div><h2>' + esc(b.nama) + '</h2><p>' + esc(b.masjid) + (b.daerah ? ' · ' + esc(b.daerah) : '') + '</p></div></div>' +
+  bukaModal('<div class="butiran"><div class="butiran-kepala st-' + st.w + '"><div class="avatar" style="margin:0">' + esc(inisial(b.nama)) + '</div><div><h2>' + esc(b.nama) + '</h2><p>' + esc(b.masjid) + (b.daerah ? ' · ' + esc(b.daerah) : '') + (b.jawatan ? ' · ' + esc(b.jawatan) : '') + '</p></div></div>' +
     laporan +
     (b.gambar && b.gambar.length ? '<h4>Gambar (' + b.gambar.length + ')</h4><div class="galeri" id="galeri-admin">' + b.gambar.map((g, i) => '<div class="gbr" data-fail-gambar="' + esc(g) + '" data-i="' + i + '"><span class="spinner kecil"></span><span class="gbr-no">' + (i + 1) + '</span></div>').join('') + '</div>' : '') +
     (pdfs.length ? '<h4>PDF kehadiran (' + pdfs.length + ')</h4><div class="senarai-pdf">' + pdfs.map(p => '<div class="pdf-kotak ada"><span class="pdf-ikon">' + I.fail + '</span><div class="pdf-info"><b>' + esc(p.nama) + '</b></div>' +
@@ -1670,17 +1749,17 @@ async function adminZip() {
 const csvSel = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
 function adminCsv() {
   const d = S.admin.data;
-  const kepala = ['Kumpulan', 'Bulan', 'ID', 'Nama', 'Masjid/Surau', 'Bahagian', 'Telefon', 'Status', 'Ada Kelas', 'Bil. Kelas', 'Tarikh Kelas (Hadir, Jam)', 'Jumlah Hadir', 'Purata Hadir', 'Jumlah Jam', 'Sasaran Jam', 'Sebab Jam Kurang', 'Bil. Gambar', 'Bil. PDF', 'Fail PDF', 'Pautan PDF', 'Dihantar', 'Lewat', 'Sebab Tiada Kelas', 'Catatan'];
-  const baris = d.baris.map(b => { const pdfs = senaraiPdfRekod(b); return [d.labelKategori, d.bulan.label, b.id, b.nama, b.masjid, b.daerah, b.telefon, (ST[b.status] || ST.BELUM).label,
-    b.adaKelas === true ? 'Ya' : b.adaKelas === false ? 'Tidak' : '', b.adaKelas ? (b.tarikh || []).length : '', (b.kelas || []).map(k => k.tarikh + ' (' + (k.hadir > 0 ? k.hadir + ' orang' : '-') + ', ' + (k.jam > 0 ? k.jam + ' jam' : '-') + ')').join('; '), b.jumlahHadir, b.purataHadir, b.jumlahJam, d.sasaranJam, b.sebabJam,
+  const kepala = ['Kumpulan', 'Jawatan', 'Bulan', 'ID', 'Nama', 'Masjid/Surau', 'Bahagian', 'Telefon', 'Status', 'Ada Kelas', 'Bil. Kelas', 'Tarikh Kelas (Hadir, Jam)', 'Jumlah Hadir', 'Purata Hadir', 'Jumlah Jam', 'Sasaran Jam', 'Sebab Jam Kurang', 'Bil. Gambar', 'Bil. PDF', 'Fail PDF', 'Pautan PDF', 'Dihantar', 'Lewat', 'Sebab Tiada Kelas', 'Catatan'];
+  const baris = d.baris.map(b => { const pdfs = senaraiPdfRekod(b); return [d.labelKategori, b.jawatan || '', d.bulan.label, b.id, b.nama, b.masjid, b.daerah, b.telefon, (ST[b.status] || ST.BELUM).label,
+    b.adaKelas === true ? 'Ya' : b.adaKelas === false ? 'Tidak' : '', b.adaKelas ? (b.tarikh || []).length : '', (b.kelas || []).map(k => k.tarikh + ' (' + (k.hadir > 0 ? k.hadir + ' orang' : '-') + ', ' + (k.jam > 0 ? k.jam + ' jam' : '-') + ')').join('; '), b.jumlahHadir, b.purataHadir, b.jumlahJam, b.sasaran > 0 ? b.sasaran : 'Tiada (Part Time)', b.sebabJam,
     (b.gambar || []).length, pdfs.length, pdfs.map(p => p.nama).join(' | '), pdfs.map(p => p.url).join(' '), b.dihantar, b.lewat ? 'Ya' : '', b.sebab, b.catatan]; });
   const csv = '﻿' + [kepala].concat(baris).map(r => r.map(csvSel).join(',')).join('\r\n');
   muatTurunTeks(csv, 'text/csv;charset=utf-8', 'Laporan_' + (d.kategori === 'GAQMIS' ? 'GAQMIS' : 'Guru-Al-Quran-Awam') + '_' + d.bulan.kunci + '.csv');
 }
 function adminCsvProfil() {
   const d = S.admin.data;
-  const kepala = ['Kumpulan', 'ID', 'Nama', 'No. Telefon', 'Jantina', 'Tarikh Lahir', 'Umur', 'Alamat', 'Tempat Mengajar', 'Bahagian', 'Jadual Kelas', 'Bil. Pelajar', 'Emel', 'Tahap Pendidikan', 'Kenalan Kecemasan', 'No. Kecemasan', 'Profil Lengkap', 'Dikemas Kini'];
-  const baris = d.baris.filter(b => b.profil).map(b => { const p = b.profil; return [d.labelKategori, b.id, p.nama, fmtTel(p.telefon), p.jantina, p.tarikhLahir, p.umur, p.alamat, p.masjid, p.bahagian, p.jadual, p.bilPelajar, p.emel, p.pendidikan, p.kecemasanNama, fmtTel(p.kecemasanTel), p.lengkap ? 'Ya' : 'Tidak', p.dikemaskini]; });
+  const kepala = ['Kumpulan', 'Jawatan', 'ID', 'Nama', 'No. Telefon', 'Jantina', 'Tarikh Lahir', 'Umur', 'Alamat', 'Tempat Mengajar', 'Bahagian', 'Jadual Kelas', 'Bil. Pelajar', 'Emel', 'Tahap Pendidikan', 'Kenalan Kecemasan', 'No. Kecemasan', 'Profil Lengkap', 'Dikemas Kini'];
+  const baris = d.baris.filter(b => b.profil).map(b => { const p = b.profil; return [d.labelKategori, p.jawatan || '', b.id, p.nama, fmtTel(p.telefon), p.jantina, p.tarikhLahir, p.umur, p.alamat, p.masjid, p.bahagian, p.jadual, p.bilPelajar, p.emel, p.pendidikan, p.kecemasanNama, fmtTel(p.kecemasanTel), p.lengkap ? 'Ya' : 'Tidak', p.dikemaskini]; });
   const csv = '﻿' + [kepala].concat(baris).map(r => r.map(csvSel).join(',')).join('\r\n');
   muatTurunTeks(csv, 'text/csv;charset=utf-8', 'Profil_' + (d.kategori === 'GAQMIS' ? 'GAQMIS' : 'Guru-Al-Quran-Awam') + '.csv');
 }
@@ -1724,7 +1803,7 @@ function htmlTahunan() {
         if (!s) return '<td><span class="sel kosong"></span></td>';
         return '<td><button class="sel st-' + w(s) + '" data-aksi="tahunan-sel" data-kunci="' + b.kunci + '" title="' + esc(g.nama) + ' · ' + b.label + ': ' + ST[s].label + (x && +x.k ? ' · ' + x.k + ' kelas' : '') + '">' + (x && x.l ? '!' : '') + '</button></td>';
       }).join('');
-      return '<tr><th><b>' + esc(g.nama) + '</b><small>' + esc(g.masjid) + '</small></th>' + sel + '<td class="jumlah">' + n + '</td></tr>';
+      return '<tr><th><b>' + esc(g.nama) + '</b><small>' + (g.jawatan ? esc(g.jawatan) + ' · ' : '') + esc(g.masjid) + '</small></th>' + sel + '<td class="jumlah">' + n + '</td></tr>';
     }).join('') + '</tbody></table></div>';
 }
 
@@ -1747,7 +1826,7 @@ function htmlSenaraiProfil() {
     const p = b.profil;
     const info = [p.umur != null ? p.umur + ' tahun' : '', p.jantina].filter(Boolean).join(' · ');
     return '<button class="baris-profil" data-aksi="admin-profil" data-id="' + esc(b.id) + '"><span class="avatar">' + esc(inisial(p.nama)) + '</span>' +
-      '<span class="bp-nama"><b>' + esc(p.nama) + '</b><small>' + esc([p.masjid, p.bahagian].filter(Boolean).join(' · ')) + (info ? ' · ' + esc(info) : '') + '</small></span>' +
+      '<span class="bp-nama"><b>' + esc(p.nama) + ' ' + htmlJawatan(p.jawatan) + '</b><small>' + esc([p.masjid, p.bahagian].filter(Boolean).join(' · ')) + (info ? ' · ' + esc(info) : '') + '</small></span>' +
       '<span class="pil ' + (p.lengkap ? 'st-hijau">Lengkap' : 'st-kuning">Belum lengkap') + '</span><span class="kanan">' + I.kanan + '</span></button>';
   }).join('');
 }
@@ -1831,7 +1910,7 @@ function htmlAnalisis() {
       htmlKpi('Laporan lengkap', pct + '%', lengkap + ' / ' + kini.guru + ' guru', '<div class="kpi-d">' + kini.selesai + ' selesai · ' + kini.cuti + ' bercuti</div>') +
       htmlKpi('Jam mengajar', nombor(kini.jam), 'jam', htmlDelta(kini.jam, lepas('jam'), 'jam', an.bulan.semasa)) +
       htmlKpi('Jumlah kehadiran', nombor(kini.hadir), '', htmlDelta(kini.hadir, lepas('hadir'), '', an.bulan.semasa)) +
-      htmlKpi('Capai sasaran jam', kini.capai + ' / ' + kini.selesai, 'guru', '<div class="kpi-d">' + esc(sasaranTeks) + '</div>') +
+      htmlKpi('Capai sasaran jam', kini.capai + ' / ' + (kini.bersasaran != null ? kini.bersasaran : kini.selesai), 'guru', '<div class="kpi-d">' + esc(sasaranTeks) + '</div>') +
     '</div>';
   // Carta 1 & 2
   const tipJam = x => ({ t: x.labelPenuh, r: [[WARNA_SIRI, nombor(x.jam) + ' jam', 'mengajar'], ['transparent', nombor(x.kelas), 'kelas'], ['transparent', nombor(x.hadir), 'kehadiran']] });
@@ -1854,7 +1933,7 @@ function htmlAnalisis() {
   // Senarai kurang jam
   const kj = an.kurangJam, dua = an.kategori.length > 1;
   h += '<section class="carta"><h3>Tidak capai sasaran jam <span class="kiraan">' + kj.length + '</span></h3><p class="sub">' + bln + '</p>' +
-    (kj.length ? '<div class="senarai-kj">' + kj.map(k => '<div class="kj-baris"><div class="kj-nama"><b>' + esc(k.nama) + '</b>' + (dua ? '<small>' + esc(k.kategori) + '</small>' : '') + '</div>' +
+    (kj.length ? '<div class="senarai-kj">' + kj.map(k => '<div class="kj-baris"><div class="kj-nama"><b>' + esc(k.nama) + '</b>' + (dua || k.jawatan ? '<small>' + esc([dua ? k.kategori : '', k.jawatan].filter(Boolean).join(' · ')) + '</small>' : '') + '</div>' +
       '<div class="kj-jam">' + k.jam + ' / ' + k.sasaran + ' jam</div><div class="kj-sebab">' + (k.sebab ? esc(k.sebab) : '<span class="kosong">Tiada sebab</span>') + '</div></div>').join('') + '</div>'
       : '<p class="kecil ok">' + I.semak + ' Semua laporan yang diterima mencapai sasaran.</p>') + '</section>';
   // Profil
@@ -1910,6 +1989,161 @@ document.addEventListener('pointermove', e => { const el = e.target.closest && e
 document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('[data-tip]'); if (el) tunjukTip(el); else sorokTip(); });
 document.addEventListener('focusout', sorokTip);
 window.addEventListener('scroll', sorokTip, { passive: true });
+
+// ---------- Grand Dashboard (CEO & YDP-MIS) ----------
+const WARNA_KUMP = { GAQMIS: '#F47230', AWAM: '#257DE0' };
+const LABEL_KUMP = { GAQMIS: 'GAQMIS', AWAM: 'Guru Al-Quran Awam' };
+async function muatGrand(bulan) {
+  const A = S.admin; if (!A) return;
+  const isi = $('#grand-isi'); if (isi) isi.classList.add('memuat-semula');
+  try {
+    const d = await api('apiAdminGrand', A.token, bulan || (A.grand && A.grand.bulan.kunci) || null);
+    if (!S.admin) return;
+    S.admin.grand = d; S.admin.mesejBaru = d.mesejBaru;
+    segarLencanaMesej();
+    if (S.admin.tab === 'grand') { renderAdminIsi(); if (!S.admin.mesej) muatMesej(); }
+  } catch (e) {
+    if (/SESI_TAMAT/.test((e && e.message) || '')) { sesiTamat(mesejRalat(e)); return; }
+    toast(mesejRalat(e), 'ralat', 5000);
+    const i = $('#grand-isi'); if (i) i.classList.remove('memuat-semula');
+    else if (S.admin && S.admin.tab === 'grand') { const el = $('#admin-isi'); if (el) el.innerHTML = '<div class="kad kosong-senarai">Grand Dashboard tidak dapat dimuatkan. <button class="btn-pautan" data-aksi="grand-segar">Cuba lagi</button></div>'; }
+  }
+}
+function segarLencanaMesej() {
+  const t = $('.tab-admin [data-tab="grand"] .bil-mesej');
+  const n = (S.admin && S.admin.mesejBaru) || 0;
+  if (t) { t.textContent = n; t.classList.toggle('tersembunyi', !n); }
+}
+function peratus(a, b) { return b ? Math.round(a / b * 100) : 0; }
+function htmlMeter(p) { return '<span class="meter"><i style="width:' + Math.min(100, p) + '%"></i></span>'; }
+/** Carta garis (dua siri), tanpa paksi kedua; label nilai di hujung garis. */
+function htmlGaris(o) {
+  const n = o.paksi.length;
+  const semua = [];
+  o.siri.forEach(s => s.nilai.forEach(v => { if (v != null) semua.push(v); }));
+  const maks = o.maks || 2 * langkahBagus(Math.max.apply(null, semua.concat([1])) / 2);
+  const X = i => (n === 1 ? 50 : i / (n - 1) * 100), Y = v => 100 - v / maks * 100;
+  const garis = [0, maks / 2, maks].map(v => '<div class="ck-garis' + (v === 0 ? ' dasar' : '') + '" style="bottom:' + (v / maks * 100) + '%"><span>' + nombor(v) + (o.unit || '') + '</span></div>').join('');
+  const svg = '<svg class="cg-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + o.siri.map(s => {
+    const pts = s.nilai.map((v, i) => v == null ? null : X(i).toFixed(2) + ',' + Y(v).toFixed(2)).filter(Boolean).join(' ');
+    return '<polyline points="' + pts + '" stroke="' + s.warna + '"/>';
+  }).join('') + '</svg>';
+  const titik = o.siri.map(s => s.nilai.map((v, i) => v == null ? '' : '<span class="cg-titik" style="left:' + X(i) + '%;top:' + Y(v) + '%;background:' + s.warna + '"></span>').join('')).join('');
+  // Label nilai di hujung (dijarakkan jika bertindih)
+  const akhir = o.siri.map(s => { let i = s.nilai.length - 1; while (i >= 0 && s.nilai[i] == null) i--; return i < 0 ? null : { s: s, v: s.nilai[i], y: Y(s.nilai[i]) }; }).filter(Boolean).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < akhir.length; i++) if (akhir[i].y - akhir[i - 1].y < 12) akhir[i].y = akhir[i - 1].y + 12;
+  const label = akhir.map(a => '<span class="cg-akhir" style="top:' + a.y + '%">' + nombor(a.v) + (o.unit || '') + '</span>').join('');
+  const slot = o.paksi.map((p, i) => '<div class="cg-slot" tabindex="0" style="left:' + (n === 1 ? 0 : (i - 0.5) / (n - 1) * 100) + '%;width:' + (n === 1 ? 100 : 100 / (n - 1)) + '%" aria-label="' + esc(p.penuh + ': ' + o.siri.map(s => s.label + ' ' + (s.nilai[i] == null ? '–' : s.nilai[i] + (o.unit || ''))).join(', ')) + '"' +
+    attrTip({ t: p.penuh, r: o.siri.map(s => [s.warna, s.nilai[i] == null ? '–' : nombor(s.nilai[i]) + (o.unit || ''), s.label]) }) + '></div>').join('');
+  return '<div class="legenda-carta atas">' + o.siri.map(s => '<span><i class="garis" style="background:' + s.warna + '"></i>' + esc(s.label) + '</span>').join('') + '</div>' +
+    '<div class="cg"><div class="cg-plot">' + garis + svg + titik + label + '<div class="cg-lajur">' + slot + '</div></div>' +
+    '<div class="cg-paksi">' + o.paksi.map((p, i) => '<span class="' + ((n - 1 - i) % 2 ? 'ganjil' : '') + '" style="left:' + X(i) + '%">' + esc(p.pendek) + '</span>').join('') + '</div></div>';
+}
+function htmlGrand() {
+  const A = S.admin, g = A.grand;
+  if (!g) return '<div class="rangka"><span class="spinner"></span><div>Memuatkan Grand Dashboard…</div></div>';
+  const j = g.jumlah, bln = esc(g.bulan.label);
+  const lengkap = j.selesai + j.cuti;
+  const penapis = '<div class="alat"><label class="pilih-bulan">' + I.kalendar + '<select id="grand-bulan" aria-label="Bulan">' +
+    g.senaraiBulan.map(b => '<option value="' + b.kunci + '"' + (b.kunci === g.bulan.kunci ? ' selected' : '') + '>' + esc(b.label) + '</option>').join('') + '</select></label>' +
+    '<div class="alat-butang"><button class="btn btn-garis btn-kecil" data-aksi="grand-segar" aria-label="Muat semula">' + I.segar + '</button></div></div>';
+  const baru = A.mesejBaru ? '<button class="amaran mesej-baru" data-aksi="ke-mesej">' + I.info + '<div><b>' + A.mesejBaru + ' mesej baharu</b> daripada ' + (A.akses.jenis === 'CEO' ? 'YDP-MIS' : 'CEO') + '. Lihat →</div></button>' : '';
+  const gGAQ = g.kumpulan[0].guru + g.kumpulan[1].guru, gAW = g.kumpulan[2].guru;
+  let h = penapis + baru + '<div id="grand-isi"><p class="kecil an-skop">GAQMIS &amp; Guru Al-Quran Awam · ' + bln + (g.bulan.semasa ? ' (bulan semasa — belum tamat)' : '') + '</p>' +
+    '<div class="kpi enam">' +
+      htmlKpi('Guru aktif', nombor(j.guru), '', '<div class="kpi-d">GAQMIS ' + gGAQ + ' · Guru Awam ' + gAW + '</div>') +
+      htmlKpi('Laporan lengkap', peratus(lengkap, j.guru) + '%', '', '<div class="kpi-d">' + lengkap + ' / ' + j.guru + ' guru · ' + j.lewat + ' lewat</div>') +
+      htmlKpi('Jam mengajar', nombor(j.jam), 'jam', '<div class="kpi-d">' + (j.selesai ? 'Purata ' + (Math.round(j.jam / j.selesai * 10) / 10) + ' jam seorang' : '&nbsp;') + '</div>') +
+      htmlKpi('Jumlah kehadiran', nombor(j.hadir), '', '<div class="kpi-d">' + (j.kelas ? 'Purata ' + Math.round(j.hadir / j.kelas) + ' pelajar sekelas' : '&nbsp;') + '</div>') +
+      htmlKpi('Capai sasaran jam', j.capai + ' / ' + j.bersasaran, 'guru', '<div class="kpi-d">Full Time ' + g.sasaran.GAQMIS + ' jam · Guru Awam ' + g.sasaran.AWAM + ' jam</div>') +
+      htmlKpi('Pelajar berdaftar', nombor(j.pelajar), '', '<div class="kpi-d">daripada ' + j.profilPelajar + ' profil guru</div>') +
+    '</div>';
+  // Perbandingan kumpulan
+  const barisK = k => '<tr' + (k.kod === 'JUMLAH' ? ' class="jumlah"' : '') + '><th>' + esc(k.label) + '</th><td>' + k.guru + '</td>' +
+    '<td><span class="sel-meter">' + htmlMeter(peratus(k.selesai + k.cuti, k.guru)) + peratus(k.selesai + k.cuti, k.guru) + '%</span></td>' +
+    '<td>' + nombor(k.jam) + '</td><td>' + (k.selesai ? Math.round(k.jam / k.selesai * 10) / 10 : '–') + '</td>' +
+    '<td>' + (k.bersasaran ? k.capai + ' / ' + k.bersasaran : '<span class="kosong">tiada sasaran</span>') + '</td>' +
+    '<td>' + nombor(k.hadir) + '</td><td>' + (k.kelas ? Math.round(k.hadir / k.kelas) : '–') + '</td><td>' + k.lewat + '</td></tr>';
+  h += '<section class="carta"><h3>Perbandingan kumpulan</h3><p class="sub">' + bln + '</p><div class="jadual-skrol"><table class="jadual-data jadual-grand"><thead><tr><th>Kumpulan</th><th>Guru</th><th>Laporan lengkap</th><th>Jam</th><th>Jam / guru</th><th>Capai sasaran</th><th>Kehadiran</th><th>Hadir / kelas</th><th>Lewat</th></tr></thead><tbody>' +
+    g.kumpulan.map(barisK).join('') + barisK(j) + '</tbody></table></div></section>';
+  // Trend 12 bulan
+  const siri = g.siri.filter(x => x.adaData || x.kunci === g.bulan.kunci);
+  const paksi = siri.map(x => ({ pendek: x.label, penuh: x.labelPenuh }));
+  const dua = ['GAQMIS', 'AWAM'];
+  h += '<div class="grid-carta">' +
+    '<figure class="carta"><figcaption><h3>Laporan lengkap mengikut bulan</h3><p class="sub">% guru yang menghantar atau merekod tiada kelas</p></figcaption>' +
+      htmlGaris({ paksi: paksi, maks: 100, unit: '%', siri: dua.map(k => ({ label: LABEL_KUMP[k], warna: WARNA_KUMP[k], nilai: siri.map(x => x[k].guru ? x[k].peratus : null) })) }) +
+      htmlJadualData(['Bulan', 'GAQMIS', 'Guru Awam'], siri.map(x => [x.labelPenuh, x.GAQMIS.lengkap + ' / ' + x.GAQMIS.guru + ' (' + x.GAQMIS.peratus + '%)', x.AWAM.lengkap + ' / ' + x.AWAM.guru + ' (' + x.AWAM.peratus + '%)'])) + '</figure>' +
+    '<figure class="carta"><figcaption><h3>Jam mengajar mengikut bulan</h3><p class="sub">Laporan selesai sahaja' + (g.bulan.semasa ? ' · ' + esc(g.bulan.label) + ' belum tamat' : '') + '</p></figcaption>' +
+      htmlGaris({ paksi: paksi, siri: dua.map(k => ({ label: LABEL_KUMP[k], warna: WARNA_KUMP[k], nilai: siri.map(x => x[k].jam) })) }) +
+      htmlJadualData(['Bulan', 'GAQMIS (jam)', 'Guru Awam (jam)', 'Kehadiran GAQMIS', 'Kehadiran Guru Awam'], siri.map(x => [x.labelPenuh, nombor(x.GAQMIS.jam), nombor(x.AWAM.jam), nombor(x.GAQMIS.hadir), nombor(x.AWAM.hadir)])) + '</figure>' +
+  '</div>';
+  // Bahagian
+  const maksJam = Math.max.apply(null, g.bahagian.map(b => b.jam).concat([1]));
+  h += '<section class="carta"><h3>Mengikut bahagian</h3><p class="sub">' + bln + ' · guru aktif, laporan dan pelajar berdaftar</p><div class="jadual-skrol"><table class="jadual-data jadual-grand"><thead><tr><th>Bahagian</th><th>GAQMIS</th><th>Guru Awam</th><th>Laporan lengkap</th><th>Jam mengajar</th><th>Kehadiran</th><th>Pelajar berdaftar</th></tr></thead><tbody>' +
+    g.bahagian.map(b => { const gr = b.gaqmis + b.awam, lk = b.selesai + b.cuti; return '<tr><th>' + esc(b.bahagian) + '</th><td>' + b.gaqmis + '</td><td>' + b.awam + '</td>' +
+      '<td>' + lk + ' / ' + gr + '</td><td><span class="sel-bar"><span class="bar-sel"><i style="width:' + (b.jam / maksJam * 100) + '%"></i></span>' + nombor(b.jam) + '</span></td>' +
+      '<td>' + nombor(b.hadir) + '</td><td>' + (b.pelajar ? nombor(b.pelajar) : '<span class="kosong">–</span>') + '</td></tr>'; }).join('') + '</tbody></table></div></section>';
+  // Perlu perhatian
+  const p = g.perhatian;
+  const senarai = (arr, kosong) => arr.length ? '<div class="senarai-kj">' + arr.map(x => '<div class="kj-baris"><div class="kj-nama"><b>' + esc(x.nama) + '</b><small>' + esc(x.kumpulan + ' · ' + (x.bahagian || '') + (x.masjid ? ' · ' + x.masjid : '')) + '</small></div>' +
+    '<div class="kj-jam">' + x.bil + ' / ' + p.bulan.length + ' bulan</div><div class="kj-sebab">' + esc(x.bulan.join(', ')) + '</div></div>').join('') + '</div>' : '<p class="kecil ok">' + I.semak + ' ' + kosong + '</p>';
+  h += '<div class="grid-carta">' +
+    '<section class="carta"><h3>Tiada laporan berulang <span class="kiraan">' + p.tiadaLaporan.length + '</span></h3><p class="sub">Tiada laporan sekurang-kurangnya 2 kali · ' + esc(p.bulan.join(', ') || '—') + '</p>' + (p.bulan.length >= 2 ? senarai(p.tiadaLaporan, 'Tiada guru dalam senarai ini.') : '<p class="kecil">Belum cukup data (perlu sekurang-kurangnya 2 bulan yang telah tamat).</p>') + '</section>' +
+    '<section class="carta"><h3>Kurang jam berulang <span class="kiraan">' + p.kurangJam.length + '</span></h3><p class="sub">Full Time &amp; Guru Awam · sekurang-kurangnya 2 kali</p>' + (p.bulan.length >= 2 ? senarai(p.kurangJam, 'Tiada guru dalam senarai ini.') : '<p class="kecil">Belum cukup data.</p>') + '</section>' +
+  '</div>';
+  h += htmlKotakMesej() + '</div>';
+  return h;
+}
+// ---------- Ruangan YDP-MIS ↔ CEO ----------
+function htmlKotakMesej() {
+  const A = S.admin, saya = A.akses.jenis;
+  const tajuk = saya === 'YDP' ? 'Pandangan &amp; panduan kepada CEO' : 'Pandangan YDP-MIS';
+  return '<section class="carta kotak-mesej" id="kotak-mesej"><div class="km-kepala"><div><h3>' + I.mesej + ' ' + tajuk + '</h3><p class="sub">Hanya YDP-MIS dan CEO boleh membaca ruangan ini.</p></div>' +
+    '<button class="btn btn-garis btn-kecil" data-aksi="mesej-segar" aria-label="Muat semula mesej">' + I.segar + '</button></div>' +
+    '<div class="km-senarai" id="km-senarai">' + htmlSenaraiMesej() + '</div>' +
+    '<div class="km-tulis"><textarea id="teks-mesej" maxlength="2000" placeholder="' + (saya === 'YDP' ? 'Tulis pandangan atau panduan untuk CEO…' : 'Balas kepada YDP-MIS…') + '" aria-label="Mesej"></textarea>' +
+    '<button class="btn btn-utama" data-aksi="hantar-mesej">' + I.hantar + ' Hantar</button></div>' +
+    '<p class="kecil km-nota">Mesej akan merujuk ' + esc((A.grand && A.grand.bulan.label) || '') + '.</p></section>';
+}
+function htmlSenaraiMesej() {
+  const m = S.admin.mesej;
+  if (!m) return '<div class="km-kosong"><span class="spinner kecil"></span></div>';
+  if (!m.length) return '<div class="km-kosong">' + (S.admin.akses.jenis === 'YDP' ? 'Belum ada mesej. Pandangan anda akan sampai kepada CEO sahaja.' : 'Belum ada pandangan daripada YDP-MIS.') + '</div>';
+  return m.map(x => '<div class="km-mesej' + (x.saya ? ' saya' : '') + '"><div class="km-buih">' + esc(x.mesej).replace(/\n/g, '<br>') + '</div>' +
+    '<div class="km-meta">' + esc(x.label) + ' · ' + esc(fmtMasaPenuh(x.masa)) + (x.berkenaan ? ' · ' + esc(x.berkenaan) : '') + (x.saya && x.dibaca ? ' · dibaca' : '') + '</div></div>').join('');
+}
+function segarKotakMesej() {
+  const l = $('#km-senarai'); if (!l) return;
+  l.innerHTML = htmlSenaraiMesej();
+  l.scrollTop = l.scrollHeight;
+}
+async function muatMesej() {
+  const A = S.admin; if (!A || !A.akses.grand) return;
+  try {
+    const r = await api('apiMesej', A.token);
+    if (!S.admin) return;
+    S.admin.mesej = r.mesej; S.admin.mesejBaru = 0;
+    segarLencanaMesej(); segarKotakMesej();
+    const b = $('.mesej-baru'); if (b) b.remove();
+  } catch (e) {
+    if (/SESI_TAMAT/.test((e && e.message) || '')) { sesiTamat(mesejRalat(e)); return; }
+    S.admin.mesej = S.admin.mesej || []; segarKotakMesej();
+    toast(mesejRalat(e), 'ralat', 5000);
+  }
+}
+async function hantarMesej() {
+  const t = $('#teks-mesej'); if (!t) return;
+  const teks = t.value.trim();
+  if (!teks) { toast('Tulis mesej dahulu.', 'ralat'); t.focus(); return; }
+  const A = S.admin;
+  const r = await cuba(() => api('apiHantarMesej', A.token, teks, (A.grand && A.grand.bulan.label) || ''), { muat: 'Menghantar…' });
+  if (!r || !S.admin) return;
+  S.admin.mesej = r.mesej;
+  t.value = '';
+  segarKotakMesej();
+  toast(A.akses.jenis === 'YDP' ? 'Dihantar kepada CEO.' : 'Dihantar kepada YDP-MIS.', 'ok');
+}
 
 function htmlPautan() {
   const d = S.admin.data || {}, p = Object.assign({}, d.pautan || {}, { app: pautanApp(d) }), a = S.admin.akses;
@@ -2007,6 +2241,10 @@ const AKSI = {
   'admin-wa-semua': () => adminWaSemua(),
   'admin-kembalikan': el => adminKembalikan(el.dataset.id),
   'an-cuba': () => muatAnalisis(),
+  'grand-segar': () => muatGrand(),
+  'mesej-segar': () => muatMesej(),
+  'hantar-mesej': () => hantarMesej(),
+  'ke-mesej': () => { const k = $('#kotak-mesej'); if (k) k.scrollIntoView({ behavior: 'smooth', block: 'start' }); muatMesej(); },
   'wa-kongsi': () => { window.open('https://wa.me/?text=' + encodeURIComponent($('#teks-wa').value), '_blank', 'noopener'); },
   'wa-salin': () => salin($('#teks-wa').value),
   'salin-url': () => salin(pautanApp(S.admin.data)),
@@ -2051,13 +2289,7 @@ function kemaskiniBarisHadir(t) {
   }
   b.kotor = true;
   t.closest('.hadir-baris').classList.toggle('ok', barisLengkap(tarikh));
-  const j = $('#jumlah-hadir'); if (j) j.textContent = teksJumlahHadir();
-  const kj = $('#kotak-jam');
-  if (kj) {
-    const ada = !!$('#m-sebabJam', kj), perlu = kemajuan().jamKurang;
-    if (ada !== perlu) kj.innerHTML = htmlKotakJam();
-    else if (perlu) { const s = $('.jk-atas span', kj), k = kemajuan(); if (s) s.textContent = k.jam + ' jam — kurang daripada sasaran ' + k.sasaran + ' jam. Nyatakan sebab:'; }
-  }
+  const j = $('#jumlah-hadir'); if (j) { j.textContent = teksJumlahHadir(); j.classList.toggle('kurang', kemajuan().jamKurang); }
   segarSemakan();
 }
 document.addEventListener('change', e => {
@@ -2069,6 +2301,7 @@ document.addEventListener('change', e => {
   else if (t.id === 'admin-pilih-tahun') muatTahunan(t.value);
   else if (t.id === 'an-kat') { S.admin.anKat = t.value; muatAnalisis(); }
   else if (t.id === 'an-bulan') { S.admin.anBulan = t.value; muatAnalisis(); }
+  else if (t.id === 'grand-bulan') muatGrand(t.value);
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { sorokTip(); if ($('#lightbox').classList.contains('aktif')) AKSI['tutup-lightbox'](); else if ($('#modal').classList.contains('aktif')) tutupModal(); }
